@@ -12,7 +12,7 @@
 
 ## Технологический стек
 
-- .NET 8 (хост `Lines.Android` — net9.0-android, см. «Статус Android» ниже)
+- .NET 10 LTS (все проекты net10.0; хост `Lines.Android` — net10.0-android)
 - MonoGame 3.8.5.1 (шаблоны MonoGame.Templates.CSharp 3.8.5.1;
   в проектах указано `3.8.*`): DesktopGL для Windows, Android-таргет для Android
 - Web: KNI 4.2.9001 (форк MonoGame, `nkast.Kni.Templates`, шаблон
@@ -84,13 +84,13 @@ LinesMonoGame/
 ## Фактическое состояние (после Этапа 2)
 
 - Шаблоны: MonoGame.Templates.CSharp 3.8.5.1; пакеты MonoGame 3.8.5.1.
-- `src/LogicLines` — net8.0 class library, собирается без ошибок и предупреждений.
+- `src/LogicLines` — net10.0 class library, собирается без ошибок и предупреждений.
 - `src/Lines.Shared` — классический shared project (mgshared, `.shproj` + `.projitems`).
   В solution добавлен вручную (тип `{D954291E-...}`), Build-конфигураций нет:
   `dotnet build` solution его пропускает. Хосты импортируют
   `Lines.Shared.projitems` через `<Import>`, контент (`Content/Content.mgcb`)
   подключается отсюда же через `MonoGameContentReference`.
-- `src/Lines.Windows` — mgdesktopgl, целевой фреймворк **net8.0**; ссылается
+- `src/Lines.Windows` — mgdesktopgl, целевой фреймворк **net10.0**; ссылается
   на `LogicLines` и `Lines.Shared`; собирается и запускается без исключений.
   Заголовок окна — кириллица «Шарики»: DesktopGL передаёт `Window.Title`
   в SDL как ANSI (кириллица превращается в «?????»), поэтому на Windows
@@ -98,16 +98,16 @@ LinesMonoGame/
   на `Process.MainWindowHandle` — НЕ на `Window.Handle` (это указатель
   SDL_Window, а не HWND). Повтор попытки — каждый кадр, пока окно не
   появится (`LinesGame.EnsureTitle`).
-- `src/Lines.Android` — mgandroid, **net9.0-android**. Собирается:
+- `src/Lines.Android` — mgandroid, **net10.0-android**. Собирается:
   `build/publish-android.ps1` (или `dotnet publish` с
   `-p:AndroidSdkDirectory`, SDK не авто-детектится без ANDROID_HOME).
-  Workload net9.0-android вне поддержки: SDK 10/11 (например, в образе
-  windows-latest на GitHub Actions) выдают ошибку NETSDK1202 - в csproj
-  отключены проверки `CheckEolWorkloads`/`CheckEolTargetFramework`;
-  при переходе на net10.0-android свойства убрать. В корне лежит
-  `global.json`, пинящий .NET SDK 9.x (rollForward latestFeature):
-  без него CI берёт новейший SDK из образа, а workload под него не
-  содержит пакетов net9.0-android (ошибки CS0246 Android/Xna).
+  Требуется .NET 10 SDK + `dotnet workload install android` (ставится
+  под выбранный SDK). В корне лежит `global.json`, пинящий .NET SDK
+  10.x (rollForward latestFeature): без него CI берёт новейший SDK из
+  образа, а workload ставится под него - таргеты старее теряют пакеты
+  (были NETSDK1202 и CS0246 Android/Xna на SDK 11). Локально SDK 10
+  установлен per-user в %USERPROFILE%\.dotnet (dotnet-install.ps1),
+  каталог добавлен в пользовательский PATH.
   Проверено: `com.val.lines-Signed.apk` (~10,7 МБ) + `.aab`
   собираются из чистого состояния. SDK ставился через
   `-t:InstallAndroidDependencies -p:AcceptAndroidSDKLicenses=true
@@ -474,7 +474,7 @@ LinesMonoGame/
 ## Известные ограничения / решения
 
 - **Web (Этап 8, KNI BlazorGL)**:
-  - Хост `src/Lines.Web` — Blazor WebAssembly (net8.0), пакеты
+  - Хост `src/Lines.Web` — Blazor WebAssembly (net10.0), пакеты
     `nkast.Xna.Framework.*` + `nkast.Kni.Platform.Blazor.GL` версии
     **4.2.9001** (4.3.x не подходит: его MGCB требует .NET 10 runtime).
     Шаблон `kni-blazor-gl` (ставится: `dotnet new install nkast.Kni.Templates`).

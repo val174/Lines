@@ -30,7 +30,10 @@ if (-not (Test-Path (Join-Path $androidHome "platform-tools"))) {
     exit 1
 }
 
-dotnet publish $project -c Release -o $out "-p:AndroidSdkDirectory=$androidHome"
+# --disable-build-servers: без переиспользуемых MSBuild-нод - иначе нода
+# от предыдущей сборки держит Content/obj .mgcontent, и mgcb падает
+# с MSB3073 (IOException: файл занят другим процессом)
+dotnet publish $project -c Release -o $out "-p:AndroidSdkDirectory=$androidHome" --disable-build-servers
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 "опубликовано: $out"
