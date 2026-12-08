@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       # фуззер идёт ~5-7 минут - это нормально
       - run: dotnet test tests/LogicLines.Tests/ -c Release
 
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       - name: Inno Setup
         run: choco install innosetup --no-progress -y
       - name: Установщик + portable
@@ -61,9 +61,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
+          dotnet-version: 10.0.x
       - name: Android workload
         run: dotnet workload install android
       # ANDROID_HOME на windows-latest уже установлен (Android SDK в образе);
@@ -88,7 +86,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 8.0.x
+          dotnet-version: 10.0.x
       - name: Публикация статического сайта
         shell: pwsh
         run: build/publish-web.ps1
