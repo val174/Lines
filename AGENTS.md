@@ -12,7 +12,9 @@
 
 ## Технологический стек
 
-- .NET 10 LTS (все проекты net10.0; хост `Lines.Android` — net10.0-android)
+- .NET 10 LTS (хост `Lines.Android` — net10.0-android); Lines.Web — net8.0
+  (KNI 4.2 работает только на wasm-рантайме .NET 8: в .NET 10 удалён
+  IJSUnmarshalledObjectReference, ManagedError в OpenStream)
 - MonoGame 3.8.5.1 (шаблоны MonoGame.Templates.CSharp 3.8.5.1;
   в проектах указано `3.8.*`): DesktopGL для Windows, Android-таргет для Android
 - Web: KNI 4.2.9001 (форк MonoGame, `nkast.Kni.Templates`, шаблон
@@ -84,7 +86,7 @@ LinesMonoGame/
 ## Фактическое состояние (после Этапа 2)
 
 - Шаблоны: MonoGame.Templates.CSharp 3.8.5.1; пакеты MonoGame 3.8.5.1.
-- `src/LogicLines` — net10.0 class library, собирается без ошибок и предупреждений.
+- `src/LogicLines` — class library net8.0+net10.0 (net8.0 - для Lines.Web), собирается без ошибок и предупреждений.
 - `src/Lines.Shared` — классический shared project (mgshared, `.shproj` + `.projitems`).
   В solution добавлен вручную (тип `{D954291E-...}`), Build-конфигураций нет:
   `dotnet build` solution его пропускает. Хосты импортируют
@@ -474,7 +476,10 @@ LinesMonoGame/
 ## Известные ограничения / решения
 
 - **Web (Этап 8, KNI BlazorGL)**:
-  - Хост `src/Lines.Web` — Blazor WebAssembly (net10.0), пакеты
+  - Хост `src/Lines.Web` — Blazor WebAssembly (net8.0 + свой global.json
+    с SDK 9.x; publish-web.ps1 делает Push-Location в src/Lines.Web и
+    чистит build/out/web перед публикацией - иначе смешиваются файлы
+    разных SDK, была ManagedError об IJSUnmarshalledObjectReference), пакеты
     `nkast.Xna.Framework.*` + `nkast.Kni.Platform.Blazor.GL` версии
     **4.2.9001** (4.3.x не подходит: его MGCB требует .NET 10 runtime).
     Шаблон `kni-blazor-gl` (ставится: `dotnet new install nkast.Kni.Templates`).

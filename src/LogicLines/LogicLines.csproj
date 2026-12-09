@@ -1,7 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- библиотека остаётся net8.0: её собирает и SDK 8 (Lines.Web,
+         KNI 4.2 работает только на wasm-рантайме .NET 8), и SDK 10;
+         приложения net10.0 совместимы с библиотекой net8.0 -->
+    <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
