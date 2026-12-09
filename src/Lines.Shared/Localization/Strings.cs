@@ -79,6 +79,7 @@ namespace Lines.Shared.Localization
         public virtual string UpdateSavePrompt => "Update your save?";
         public virtual string NewGamePrompt => "Start a new game?";
         public virtual string ExitConfirmPrompt => "Exit the game?";
+        public virtual string ExitCompleteMessage => "The game is closed. You can close this tab.";
 
         // экран сохранённых игр
         public virtual string SaveTitle => "Save";   // заголовок в режиме сохранения
@@ -152,6 +153,7 @@ namespace Lines.Shared.Localization
         public override string UpdateSavePrompt => "Обновить ваше сохранение?";
         public override string NewGamePrompt => "Начать новую игру?";
         public override string ExitConfirmPrompt => "Выйти из игры?";
+        public override string ExitCompleteMessage => "Игра закрыта. Теперь можно закрыть эту вкладку.";
 
         public override string SaveTitle => "Сохранение";
         public override string LoadTitle => "Загрузка";

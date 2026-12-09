@@ -497,8 +497,10 @@ LinesMonoGame/
     `#if ANDROID || BLAZORGL` (константа BLAZORGL задаётся в csproj).
     Отмена prompt() = «Пропустить», как на Android.
   - Выход: `Game.Exit()` на BlazorGL бросает PlatformNotSupportedException —
-    обёрнут в `LinesGame.TryExit()`; веб-хост подписан на `ExitRequested`
-    и возвращает игру на заставку (`LinesGame.ShowSplash`, публичный метод).
+    обёрнут в `LinesGame.TryExit()`; веб-хост подписан на `ExitRequested`,
+    останавливает игровой цикл и вызывает JS `exitLines`: PWA/разрешённая
+    браузером вкладка закрывается через `window.close()`, иначе вместо
+    перезапуска показывается финальный экран с предложением закрыть вкладку.
   - Строка «Окно / Полный экран» в настройках на Web скрыта, как на Android
     (`OperatingSystem.IsBrowser()` рядом с `IsAndroid()` в SettingsScreen
     и `LinesGame.ApplySettings`); канвас всегда на всю страницу.
