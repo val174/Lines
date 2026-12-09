@@ -86,7 +86,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          # 10.0.x - общий SDK решения; 9.0.x - только Lines.Web
+          # (wasm-рантайм .NET 8 из его SDK, см. global.json
+          # в src/Lines.Web)
+          dotnet-version: |
+            9.0.x
+            10.0.x
       - name: Публикация статического сайта
         shell: pwsh
         run: build/publish-web.ps1

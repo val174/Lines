@@ -2,7 +2,11 @@
 
   <PropertyGroup>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- Web остаётся на net8.0: KNI 4.2 зависит от
+         IJSUnmarshalledObjectReference (Microsoft.JSInterop 8),
+         удалённого в .NET 10. Собирается SDK 8 (см. global.json
+         в этом каталоге) - иначе wasm-рантайм будет из SDK 10 -->
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <RootNamespace>Lines.Web</RootNamespace>
