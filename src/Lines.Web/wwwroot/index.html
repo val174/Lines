@@ -100,10 +100,13 @@
 
         function tickJS()
         {
+            if (!window.linesRunning)
+                return;
             try
             {
                 window.theInstance.invokeMethod('TickDotNet');
-                window.requestAnimationFrame(tickJS);
+                if (window.linesRunning)
+                    window.requestAnimationFrame(tickJS);
             }
             catch (err)
             {
@@ -111,9 +114,24 @@
             }
         }
 
+        window.exitLines = (message) =>
+        {
+            window.linesRunning = false;
+            window.close();
+
+            var holder = document.getElementById('canvasHolder');
+            if (holder)
+                holder.style.display = 'none';
+            var exitScreen = document.createElement('div');
+            exitScreen.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#242428;color:#e8e8e8;font:20px/1.5 "Segoe UI",sans-serif;text-align:center;';
+            exitScreen.textContent = message;
+            document.body.appendChild(exitScreen);
+        };
+
         window.initRenderJS = (instance) =>
         {
             window.theInstance = instance;
+            window.linesRunning = true;
 
             // set initial canvas size
             var canvas = document.getElementById('theCanvas');
